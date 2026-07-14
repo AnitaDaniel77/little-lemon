@@ -1,25 +1,11 @@
-import logo from './logo.svg';
-import './App.css';
-
+// No longer importing the CRA demo logo — deleted logo.svg
 function App() {
   return (
+    // Kept className="App" since App.css still styles this
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      Homepage {/* Placeholder — will become the routed pages later */}
     </div>
   );
 }
 
-export default App;
+export default App; // Lets index.js import and render this component
