@@ -1,11 +1,18 @@
-// No longer importing the CRA demo logo — deleted logo.svg
+// Fragment used instead of a div — no wrapper element needed in the DOM
+import Header from './Header'; // Little Lemon logo lives here
+import Nav from './Nav'; // Site navigation links
+import Main from './Main'; // Primary page content
+import Footer from './Footer'; // Footer content
+
 function App() {
   return (
-    // Kept className="App" since App.css still styles this
-    <div className="App">
-      Homepage {/* Placeholder — will become the routed pages later */}
-    </div>
+    <> {/* Fragment replaces the non-semantic div */}
+      <Header />
+      <Nav />
+      <Main />
+      <Footer />
+    </>
   );
 }
 
-export default App; // Lets index.js import and render this component
+export default App;
