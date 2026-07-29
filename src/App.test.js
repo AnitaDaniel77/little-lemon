@@ -1,14 +1,20 @@
-import { updateTimes, initializeTimes } from './App'; // testing the reducer functions directly
+import { updateTimes, initializeTimes } from './App';
 
-test('initializeTimes returns the correct starting times', () => {
-  const result = initializeTimes();
-  expect(result).toEqual(['17:00', '18:00', '19:00', '20:00', '21:00']);
+beforeEach(() => {
+  // re-create the mock immediately before every test, so nothing
+  // in between can reset or wipe its behavior first
+  window.fetchAPI = jest.fn(() => ['17:00', '18:00', '19:00']);
 });
 
-test('updateTimes returns the same state for now (placeholder behavior)', () => {
-  const currentState = ['17:00', '18:00'];
+test('initializeTimes returns the mocked fetchAPI times', () => {
+  const result = initializeTimes();
+  expect(result).toEqual(['17:00', '18:00', '19:00']);
+});
+
+test('updateTimes returns the mocked fetchAPI times on date_change', () => {
+  const currentState = ['old', 'values'];
   const action = { type: 'date_change', date: '2026-08-01' };
 
   const result = updateTimes(currentState, action);
-  expect(result).toEqual(currentState); // confirms current placeholder logic
+  expect(result).toEqual(['17:00', '18:00', '19:00']);
 });
