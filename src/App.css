@@ -344,3 +344,13 @@ img {
   background: var(--color-primary-green);
   color: white;
 }
+
+/* ===== Confirmed booking page ===== */
+.confirmed-booking {
+  padding: 60px 50px;
+  text-align: center;
+}
+
+.confirmed-booking h1 {
+  color: var(--color-primary-green);
+}

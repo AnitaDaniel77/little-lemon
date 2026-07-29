@@ -1,7 +1,6 @@
-/* global submitAPI */
 import { useState } from 'react';
 
-function BookingForm({ availableTimes, dispatch, addBooking }) {
+function BookingForm({ availableTimes, dispatch, addBooking, submitForm }) {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('17:00');
   const [guests, setGuests] = useState(1);
@@ -10,10 +9,8 @@ function BookingForm({ availableTimes, dispatch, addBooking }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     const formData = { date, time, guests, occasion };
-
-    if (submitAPI(formData)) { // submitAPI is the real global function, same pattern as fetchAPI
-      addBooking(formData); // only add to the table if submission actually succeeded
-    }
+    addBooking(formData); // adds to the local table regardless
+    submitForm(formData); // submits to the API and navigates on success
   };
 
   return (
@@ -30,11 +27,7 @@ function BookingForm({ availableTimes, dispatch, addBooking }) {
       />
 
       <label htmlFor="res-time">Choose time</label>
-      <select
-        id="res-time"
-        value={time}
-        onChange={(e) => setTime(e.target.value)}
-      >
+      <select id="res-time" value={time} onChange={(e) => setTime(e.target.value)}>
         {availableTimes.map((t) => (
           <option key={t} value={t}>{t}</option>
         ))}
@@ -51,11 +44,7 @@ function BookingForm({ availableTimes, dispatch, addBooking }) {
       />
 
       <label htmlFor="occasion">Occasion</label>
-      <select
-        id="occasion"
-        value={occasion}
-        onChange={(e) => setOccasion(e.target.value)}
-      >
+      <select id="occasion" value={occasion} onChange={(e) => setOccasion(e.target.value)}>
         <option>Birthday</option>
         <option>Anniversary</option>
       </select>

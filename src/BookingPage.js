@@ -1,13 +1,11 @@
-import { useState } from 'react'; // tracks submitted bookings locally on this page
+import { useState } from 'react';
 import BookingForm from './BookingForm';
 
-function BookingPage({ availableTimes, dispatch }) {
-  // holds every booking submitted so far - starts empty
+function BookingPage({ availableTimes, dispatch, submitForm }) {
   const [bookingData, setBookingData] = useState([]);
 
-  // called by BookingForm after a successful submission
   const addBooking = (newBooking) => {
-    setBookingData([...bookingData, newBooking]); // adds the new booking without mutating the old array
+    setBookingData([...bookingData, newBooking]);
   };
 
   return (
@@ -16,10 +14,11 @@ function BookingPage({ availableTimes, dispatch }) {
       <BookingForm
         availableTimes={availableTimes}
         dispatch={dispatch}
-        addBooking={addBooking} // passed down so the form can report back on submit
+        addBooking={addBooking}
+        submitForm={submitForm} // passed straight through to the form
       />
 
-      {bookingData.length > 0 && ( // only show the table once there's at least 1 booking
+      {bookingData.length > 0 && (
         <table className="booking-table">
           <thead>
             <tr>
@@ -31,7 +30,7 @@ function BookingPage({ availableTimes, dispatch }) {
           </thead>
           <tbody>
             {bookingData.map((booking, index) => (
-              <tr key={index}> {/* index is fine here since bookings aren't reordered/removed */}
+              <tr key={index}>
                 <td>{booking.date}</td>
                 <td>{booking.time}</td>
                 <td>{booking.guests}</td>

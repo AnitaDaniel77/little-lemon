@@ -1,12 +1,14 @@
-/* global fetchAPI, submitAPI */
-import { useReducer, useState } from 'react'; // useState for bookingData
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+/* global fetchAPI */
+/* global submitAPI */
+import { useReducer } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'; // useNavigate lets us redirect after submit
 import './App.css';
 import Nav from './Nav';
 import Header from './Header';
 import Main from './Main';
 import Footer from './Footer';
 import BookingPage from './BookingPage';
+import ConfirmedBooking from './ConfirmedBooking'; // the new confirmation page
 
 export function updateTimes(state, action) {
   switch (action.type) {
@@ -22,21 +24,23 @@ export function initializeTimes() {
   return fetchAPI(today);
 }
 
-function App() {
+// separate inner component so useNavigate() can be called -
+// it only works inside components rendered UNDER BrowserRouter,
+// and App itself renders the BrowserRouter, so it can't call
+// useNavigate directly at its own top level
+function AppRoutes() {
+  const navigate = useNavigate(); // gives a function to redirect programmatically
   const [availableTimes, dispatch] = useReducer(updateTimes, undefined, initializeTimes);
-  const [bookingData, setBookingData] = useState([]); // holds every submitted reservation so far
 
-  // called from BookingForm on submit - adds the new booking to the list
-  const submitBooking = (formData) => {
-    const success = submitAPI(formData); // real API call, returns true/false
-    if (success) {
-      setBookingData((prev) => [...prev, formData]); // append without mutating the old array
+  // called by BookingForm on submit - lives here so it can navigate on success
+  const submitForm = (formData) => {
+    if (submitAPI(formData)) {
+      navigate('/booking-confirmed'); // only redirect if submission actually succeeded
     }
-    return success;
   };
 
   return (
-    <BrowserRouter>
+    <>
       <Nav />
       <Header />
       <Routes>
@@ -47,13 +51,21 @@ function App() {
             <BookingPage
               availableTimes={availableTimes}
               dispatch={dispatch}
-              bookingData={bookingData}
-              submitBooking={submitBooking}
+              submitForm={submitForm} // passed down so BookingForm can call it on submit
             />
           }
         />
+        <Route path="/booking-confirmed" element={<ConfirmedBooking />} /> {/* new route */}
       </Routes>
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter> {/* AppRoutes must be INSIDE here for useNavigate to work */}
+      <AppRoutes />
     </BrowserRouter>
   );
 }
