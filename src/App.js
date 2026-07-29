@@ -1,3 +1,4 @@
+/* global fetchAPI */
 import { useReducer } from 'react'; // lets availableTimes live above both routes
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
@@ -11,7 +12,7 @@ import BookingPage from './BookingPage';
 export function updateTimes(state, action) {
   switch (action.type) {
     case 'date_change':
-      return window.fetchAPI(new Date(action.date)); // fetchAPI is global, loaded via index.html
+      return fetchAPI(new Date(action.date)); // fetchAPI is global, loaded via index.html
     default:
       return state;
   }
@@ -20,11 +21,10 @@ export function updateTimes(state, action) {
 // builds the starting list of times, runs once on first render
 export function initializeTimes() {
   const today = new Date();
-  return window.fetchAPI(today);
+  return fetchAPI(today);
 }
 
 function App() {
-  // lifted up from BookingForm so both routes can eventually share it
   const [availableTimes, dispatch] = useReducer(updateTimes, undefined, initializeTimes);
 
   return (
@@ -36,7 +36,6 @@ function App() {
         <Route
           path="/reservations"
           element={<BookingPage availableTimes={availableTimes} dispatch={dispatch} />}
-          // passed down as props - BookingPage doesn't own this state itself
         />
       </Routes>
       <Footer />
