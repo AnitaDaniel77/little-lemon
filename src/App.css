@@ -1,38 +1,300 @@
-.App {
-  text-align: center;
+/* ===== Little Lemon style guide ===== */
+:root {
+  --color-primary-green: #495e57;
+  --color-primary-yellow: #f4ce14;
+  --color-secondary-peach: #ee9972;
+  --color-secondary-cream: #fbdabb;
+  --color-highlight-light: #edefee;
+  --color-highlight-dark: #333;
+  --font-display: "Markazi Text", serif;  /* headings */
+  --font-body: "Karla", sans-serif;       /* nav, body text */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ===== Base element styles ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--color-highlight-dark);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+p {
+  font-family: var(--font-body);
+  line-height: 1.5;
+  color: var(--color-highlight-dark);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+span {
+  font-family: inherit;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  display: inline-block;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 16px;
+}
+
+/* ===== Navbar ===== */
+.navbar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  justify-content: space-between;
+  padding: 20px 50px;
+  background: white;
+}
+
+.nav-logo {
+  height: 40px;
+}
+
+.navbar__links,
+.navbar ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--color-highlight-dark);
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: var(--color-primary-green);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 50px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  color: var(--color-primary-yellow);
+  margin: 0;
+}
+
+.hero__location {
+  font-size: 32px;
   color: white;
+  font-weight: 400;
 }
 
-.App-link {
-  color: #61dafb;
+/* stylelint-disable-next-line selector-class-pattern */
+.hero__subtitle {
+  color: white;
+  font-size: 20px;
+  line-height: 1.5;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.btn-primary {
+  background: var(--color-primary-yellow);
+  color: var(--color-highlight-dark);
+  font-weight: bold;
+  font-size: 18px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.hero__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ===== Specials ===== */
+.specials {
+  padding: 40px 50px;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.specials__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.specials__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  background: var(--color-highlight-light);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.card__body {
+  padding: 16px;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.card__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin: 0;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.card__price {
+  color: var(--color-secondary-peach);
+  font-weight: bold;
+}
+
+.card p {
+  color: var(--color-primary-green);
+  font-size: 16px;
+}
+
+/* ===== About ===== */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 60px 50px;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.about__text h2 {
+  font-family: var(--font-display);
+  font-size: 64px;
+  margin: 0;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.about__text h3 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--color-highlight-dark);
+  margin: 0 0 20px;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.about__images {
+  position: relative;
+  min-height: 400px;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.about__image {
+  width: 270px;
+  position: absolute;
+  object-fit: cover;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.about__image--back {
+  top: 100px;
+  left: 100px;
+  z-index: 1;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.about__image--front {
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--color-highlight-light);
+  padding: 40px 50px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer a {
+  text-decoration: none;
+  color: var(--color-highlight-dark);
+}
+
+.footer h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-primary-green);
+}
+
+/* ===== Nav — converted to Flexbox-friendly wrapping ===== */
+.navbar__links {
+  flex-wrap: wrap;
+}
+
+.footer > div {
+  flex: 1 1 200px;
+}
+
+/* ===== Responsive breakpoints ===== */
+@media (width <= 900px) {
+  .hero {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .specials__cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .specials__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about__images {
+    min-height: 300px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
   }
 }
