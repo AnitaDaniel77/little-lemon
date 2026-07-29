@@ -324,3 +324,23 @@ img {
   border-radius: 5px;
   font-size: 16px;
 }
+
+/* ===== Booking table ===== */
+.booking-table {
+  margin-top: 40px;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 600px;
+}
+
+.booking-table th,
+.booking-table td {
+  border: 1px solid var(--color-highlight-dark);
+  padding: 10px;
+  text-align: left;
+}
+
+.booking-table th {
+  background: var(--color-primary-green);
+  color: white;
+}

@@ -1,7 +1,7 @@
+/* global submitAPI */
 import { useState } from 'react';
 
-// availableTimes and dispatch now come in as props, not from local state
-function BookingForm({ availableTimes, dispatch }) {
+function BookingForm({ availableTimes, dispatch, addBooking }) {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('17:00');
   const [guests, setGuests] = useState(1);
@@ -9,7 +9,11 @@ function BookingForm({ availableTimes, dispatch }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log({ date, time, guests, occasion });
+    const formData = { date, time, guests, occasion };
+
+    if (submitAPI(formData)) { // submitAPI is the real global function, same pattern as fetchAPI
+      addBooking(formData); // only add to the table if submission actually succeeded
+    }
   };
 
   return (
@@ -21,7 +25,7 @@ function BookingForm({ availableTimes, dispatch }) {
         value={date}
         onChange={(e) => {
           setDate(e.target.value);
-          dispatch({ type: 'date_change', date: e.target.value }); // sends the new date to the reducer
+          dispatch({ type: 'date_change', date: e.target.value });
         }}
       />
 

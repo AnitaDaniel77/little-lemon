@@ -1,5 +1,5 @@
-/* global fetchAPI */
-import { useReducer } from 'react'; // lets availableTimes live above both routes
+/* global fetchAPI, submitAPI */
+import { useReducer, useState } from 'react'; // useState for bookingData
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Nav from './Nav';
@@ -8,17 +8,15 @@ import Main from './Main';
 import Footer from './Footer';
 import BookingPage from './BookingPage';
 
-// handles state changes for availableTimes - called whenever dispatch() runs
 export function updateTimes(state, action) {
   switch (action.type) {
     case 'date_change':
-      return fetchAPI(new Date(action.date)); // fetchAPI is global, loaded via index.html
+      return fetchAPI(new Date(action.date));
     default:
       return state;
   }
 }
 
-// builds the starting list of times, runs once on first render
 export function initializeTimes() {
   const today = new Date();
   return fetchAPI(today);
@@ -26,6 +24,16 @@ export function initializeTimes() {
 
 function App() {
   const [availableTimes, dispatch] = useReducer(updateTimes, undefined, initializeTimes);
+  const [bookingData, setBookingData] = useState([]); // holds every submitted reservation so far
+
+  // called from BookingForm on submit - adds the new booking to the list
+  const submitBooking = (formData) => {
+    const success = submitAPI(formData); // real API call, returns true/false
+    if (success) {
+      setBookingData((prev) => [...prev, formData]); // append without mutating the old array
+    }
+    return success;
+  };
 
   return (
     <BrowserRouter>
@@ -35,7 +43,14 @@ function App() {
         <Route path="/" element={<Main />} />
         <Route
           path="/reservations"
-          element={<BookingPage availableTimes={availableTimes} dispatch={dispatch} />}
+          element={
+            <BookingPage
+              availableTimes={availableTimes}
+              dispatch={dispatch}
+              bookingData={bookingData}
+              submitBooking={submitBooking}
+            />
+          }
         />
       </Routes>
       <Footer />
