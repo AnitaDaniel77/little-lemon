@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import logo from './assets/Logo.svg';
+import { Link } from 'react-router-dom'; // navigates without a full page reload
+import logo from './assets/Logo.svg'; // Little Lemon logo
 
 function Nav() {
   return (
