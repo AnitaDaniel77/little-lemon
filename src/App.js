@@ -11,7 +11,7 @@ import BookingPage from './BookingPage';
 export function updateTimes(state, action) {
   switch (action.type) {
     case 'date_change':
-      return state; // placeholder - real date-based logic comes later
+      return fetchAPI(new Date(action.date)); // fetchAPI is global, loaded via index.html
     default:
       return state;
   }
@@ -19,7 +19,8 @@ export function updateTimes(state, action) {
 
 // builds the starting list of times, runs once on first render
 export function initializeTimes() {
-  return ['17:00', '18:00', '19:00', '20:00', '21:00'];
+  const today = new Date(); // today's date, used for the very first render
+  return fetchAPI(today);
 }
 
 function App() {
