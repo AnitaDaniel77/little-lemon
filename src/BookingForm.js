@@ -1,18 +1,15 @@
-import { useState } from 'react'; // lets this form track its own data
+import { useState } from 'react';
 
-function BookingForm() {
-  // one state variable per field - this is what makes the form "controlled"
+// availableTimes and dispatch now come in as props, not from local state
+function BookingForm({ availableTimes, dispatch }) {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('17:00');
   const [guests, setGuests] = useState(1);
   const [occasion, setOccasion] = useState('Birthday');
 
-  // hardcoded for now - will later come from an API/availability check
-  const [availableTimes] = useState(['17:00', '18:00', '19:00', '20:00', '21:00']);
-
   const handleSubmit = (event) => {
-    event.preventDefault(); // stops the page from reloading on submit
-    console.log({ date, time, guests, occasion }); // stand-in until an API exists
+    event.preventDefault();
+    console.log({ date, time, guests, occasion });
   };
 
   return (
@@ -22,7 +19,10 @@ function BookingForm() {
         type="date"
         id="res-date"
         value={date}
-        onChange={(e) => setDate(e.target.value)} // keeps state in sync on every change
+        onChange={(e) => {
+          setDate(e.target.value);
+          dispatch({ type: 'date_change', date: e.target.value }); // sends the new date to the reducer
+        }}
       />
 
       <label htmlFor="res-time">Choose time</label>
@@ -32,7 +32,7 @@ function BookingForm() {
         onChange={(e) => setTime(e.target.value)}
       >
         {availableTimes.map((t) => (
-          <option key={t} value={t}>{t}</option> // key helps React track each option
+          <option key={t} value={t}>{t}</option>
         ))}
       </select>
 

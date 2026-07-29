@@ -1,19 +1,42 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'; // adds routing support
+import { useReducer } from 'react'; // lets availableTimes live above both routes
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
-import Nav from './Nav'; // site navigation
-import Header from './Header'; // hero section
-import Main from './Main'; // page content (specials, about, etc.)
-import Footer from './Footer'; // footer content
-import BookingPage from './BookingPage'; // reserve a table page
+import Nav from './Nav';
+import Header from './Header';
+import Main from './Main';
+import Footer from './Footer';
+import BookingPage from './BookingPage';
+
+// handles state changes for availableTimes - called whenever dispatch() runs
+function updateTimes(state, action) {
+  switch (action.type) {
+    case 'date_change':
+      return state; // placeholder - real date-based logic comes later
+    default:
+      return state;
+  }
+}
+
+// builds the starting list of times, runs once on first render
+function initializeTimes() {
+  return ['17:00', '18:00', '19:00', '20:00', '21:00'];
+}
 
 function App() {
+  // lifted up from BookingForm so both routes can eventually share it
+  const [availableTimes, dispatch] = useReducer(updateTimes, undefined, initializeTimes);
+
   return (
-    <BrowserRouter> {/* wraps the app so routing works anywhere inside */}
+    <BrowserRouter>
       <Nav />
       <Header />
-      <Routes> {/* swaps content based on the current URL */}
-        <Route path="/" element={<Main />} /> {/* homepage route */}
-        <Route path="/reservations" element={<BookingPage />} /> {/* booking route */}
+      <Routes>
+        <Route path="/" element={<Main />} />
+        <Route
+          path="/reservations"
+          element={<BookingPage availableTimes={availableTimes} dispatch={dispatch} />}
+          // passed down as props - BookingPage doesn't own this state itself
+        />
       </Routes>
       <Footer />
     </BrowserRouter>

@@ -1,10 +1,11 @@
-import BookingForm from './BookingForm'; // the actual form fields
+import BookingForm from './BookingForm';
 
-function BookingPage() {
+// receives availableTimes/dispatch from App, just passes them further down
+function BookingPage({ availableTimes, dispatch }) {
   return (
     <main className="booking-page">
       <h1>Reserve a Table</h1>
-      <BookingForm />
+      <BookingForm availableTimes={availableTimes} dispatch={dispatch} />
     </main>
   );
 }
