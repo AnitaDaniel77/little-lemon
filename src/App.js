@@ -1,17 +1,20 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
-import Header from './Header'; // Little Lemon logo lives here
-import Nav from './Nav'; // Site navigation links
-import Main from './Main'; // Primary page content
-import Footer from './Footer'; // Footer content
+import Nav from './Nav';
+import Header from './Header';
+import Main from './Main';
+import Footer from './Footer';
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <Nav />
       <Header />
-      <Main />
+      <Routes>
+        <Route path="/" element={<Main />} />
+      </Routes>
       <Footer />
-    </>
+    </BrowserRouter>
   );
 }
 
