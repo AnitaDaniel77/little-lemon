@@ -8,7 +8,7 @@ import Footer from './Footer';
 import BookingPage from './BookingPage';
 
 // handles state changes for availableTimes - called whenever dispatch() runs
-function updateTimes(state, action) {
+export function updateTimes(state, action) {
   switch (action.type) {
     case 'date_change':
       return state; // placeholder - real date-based logic comes later
@@ -18,7 +18,7 @@ function updateTimes(state, action) {
 }
 
 // builds the starting list of times, runs once on first render
-function initializeTimes() {
+export function initializeTimes() {
   return ['17:00', '18:00', '19:00', '20:00', '21:00'];
 }
 
