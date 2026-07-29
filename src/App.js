@@ -4,6 +4,7 @@ import Nav from './Nav'; // site navigation
 import Header from './Header'; // hero section
 import Main from './Main'; // page content (specials, about, etc.)
 import Footer from './Footer'; // footer content
+import BookingPage from './BookingPage'; // reserve a table page
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <Header />
       <Routes> {/* swaps content based on the current URL */}
         <Route path="/" element={<Main />} /> {/* homepage route */}
+        <Route path="/reservations" element={<BookingPage />} /> {/* booking route */}
       </Routes>
       <Footer />
     </BrowserRouter>

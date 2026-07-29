@@ -298,3 +298,29 @@ img {
     font-size: 40px;
   }
 }
+
+/* ===== Booking form ===== */
+.booking-page {
+  padding: 60px 50px;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 400px;
+  font-family: var(--font-body);
+}
+
+.booking-form label {
+  font-weight: bold;
+  color: var(--color-primary-green);
+}
+
+.booking-form input,
+.booking-form select {
+  padding: 10px;
+  border: 1px solid var(--color-highlight-dark);
+  border-radius: 5px;
+  font-size: 16px;
+}
