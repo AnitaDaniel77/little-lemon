@@ -354,3 +354,10 @@ img {
 .confirmed-booking h1 {
   color: var(--color-primary-green);
 }
+
+.booking-form button:disabled {
+  background: var(--color-highlight-light);
+  color: var(--color-highlight-dark);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
