@@ -34,10 +34,12 @@ function AppRoutes() {
 
   // called by BookingForm on submit - lives here so it can navigate on success
   const submitForm = (formData) => {
-    if (submitAPI(formData)) {
-      navigate('/booking-confirmed'); // only redirect if submission actually succeeded
-    }
-  };
+  const success = submitAPI(formData);
+  if (success) {
+    navigate('/booking-confirmed');
+  }
+  return success; // now BookingForm can react to failure too, not just success
+};
 
   return (
     <>

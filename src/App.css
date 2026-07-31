@@ -361,3 +361,10 @@ img {
   cursor: not-allowed;
   opacity: 0.6;
 }
+
+/* ===== Field and submission error messages ===== */
+.field-error {
+  color: #c0392b;
+  font-size: 14px;
+  margin: -8px 0 0 0;
+}

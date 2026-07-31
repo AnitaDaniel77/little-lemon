@@ -5,21 +5,30 @@ function BookingForm({ availableTimes, dispatch, addBooking, submitForm }) {
   const [time, setTime] = useState('17:00');
   const [guests, setGuests] = useState(1);
   const [occasion, setOccasion] = useState('Birthday');
+  const [submitError, setSubmitError] = useState(''); // shows a message if the API submission fails
 
-  // today's date in YYYY-MM-DD, used to stop the date picker
-  // from allowing a booking in the past
   const today = new Date().toISOString().split('T')[0];
 
-  // form is only valid once a date is actually chosen and
-  // guests falls within the 1-10 range the business allows
-  const isFormValid = date !== '' && guests >= 1 && guests <= 10;
+  // separate flags per field, so the message shown always matches the actual problem
+  const isDateValid = date !== '';
+  const isGuestsValid = guests >= 1 && guests <= 10;
+  const isFormValid = isDateValid && isGuestsValid;
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (!isFormValid) return; // extra safety net even though the button is disabled
+    if (!isFormValid) return;
+
     const formData = { date, time, guests, occasion };
-    addBooking(formData);
-    submitForm(formData);
+    const success = submitForm(formData); // now expects submitForm to report back whether it worked
+
+    if (success) {
+      addBooking(formData);
+      setSubmitError('');
+    } else {
+      // heuristic fix: previously nothing happened here at all - now
+      // the user gets told explicitly that submission failed
+      setSubmitError('Something went wrong submitting your reservation. Please try again.');
+    }
   };
 
   return (
@@ -29,13 +38,18 @@ function BookingForm({ availableTimes, dispatch, addBooking, submitForm }) {
         type="date"
         id="res-date"
         required
-        min={today} // HTML5 - blocks picking a date before today
+        min={today}
         value={date}
         onChange={(e) => {
           setDate(e.target.value);
           dispatch({ type: 'date_change', date: e.target.value });
         }}
       />
+      {!isDateValid && (
+        <p className="field-error">Please select a date to continue.</p>
+        // heuristic fix: explains exactly why the button is disabled,
+        // instead of leaving the user to guess
+      )}
 
       <label htmlFor="res-time">Choose time</label>
       <select id="res-time" value={time} onChange={(e) => setTime(e.target.value)}>
@@ -49,11 +63,14 @@ function BookingForm({ availableTimes, dispatch, addBooking, submitForm }) {
         type="number"
         id="guests"
         required
-        min="1" // HTML5 - native controls won't go below 1
-        max="10" // HTML5 - native controls won't go above 10
+        min="1"
+        max="10"
         value={guests}
         onChange={(e) => setGuests(Number(e.target.value))}
       />
+      {!isGuestsValid && (
+        <p className="field-error">Guests must be between 1 and 10.</p>
+      )}
 
       <label htmlFor="occasion">Occasion</label>
       <select id="occasion" value={occasion} onChange={(e) => setOccasion(e.target.value)}>
@@ -61,11 +78,9 @@ function BookingForm({ availableTimes, dispatch, addBooking, submitForm }) {
         <option>Anniversary</option>
       </select>
 
-      <button
-        type="submit"
-        className="btn-primary"
-        disabled={!isFormValid} // React-level check, live-updates as the user types
-      >
+      {submitError && <p className="field-error">{submitError}</p>}
+
+      <button type="submit" className="btn-primary" aria-label="On Click" disabled={!isFormValid}>
         Submit reservation
       </button>
     </form>
