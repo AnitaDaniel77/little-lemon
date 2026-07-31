@@ -10,7 +10,7 @@ function Main() {
       <section className="specials">
         <div className="specials__header">
           <h2>Specials</h2>
-          <button className="btn-primary">Online Menu</button>
+          <button className="btn-primary" aria-label="View online menu">Online Menu</button>
         </div>
         <div className="specials__cards">
           <article className="card">

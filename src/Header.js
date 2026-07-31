@@ -9,7 +9,7 @@ function Header() {
           We are a family owned Mediterranean restaurant, focused on
           traditional recipes served with a modern twist.
         </p>
-        <button className="btn-primary">Reserve a Table</button>
+        <button className="btn-primary" aria-label="Reserve a table">Reserve a Table</button>
       </div>
       <img src={heroImage} alt="Little Lemon signature dish" className="hero__image" />
     </header>
